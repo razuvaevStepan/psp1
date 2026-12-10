@@ -1,0 +1,4 @@
+Level 1 solvable in 945 ticks
+Level 2 solvable in 1016 ticks
+Level 3 solvable in 1140 ticks
+Physics, checkpoint replay, level validation, save roundtrip and backup recovery passed.
