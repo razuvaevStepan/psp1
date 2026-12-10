@@ -1,0 +1,19 @@
+name: Build PSP homebrew
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portable gameplay tests
+        run: sh tests/run.sh
+      - name: Compile native PRX and EBOOT
+        run: |
+          docker run --rm -v "$PWD:/source" -w /source pspdev/pspdev:latest sh -c 'make clean && make -j2 && make package'
+      - name: Check PBP structure
+        run: python3 tools/check_pbp.py EBOOT.PBP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseShift-PSP-install
+          path: release/
+          if-no-files-found: error
